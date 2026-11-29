@@ -1,7 +1,14 @@
 package com.carrierpilot.job.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 public class JobRequestDTO {
+	@NotBlank(message = "Job Title Must Required")
+	@Size(max=500, message = "Atleast 20 charters")
 	private String jobTitle;
+	@NotBlank(message = "Job Type must requird eg:(Sales developer)")
+	@Size(min=200, message = "Atleast 20 characters are required")
 	private String jobType;
 	private String location;
 	private String salary;

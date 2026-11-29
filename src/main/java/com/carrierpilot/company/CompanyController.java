@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.carrierpilot.company.dto.CompanyRequestDTO;
 import com.carrierpilot.company.dto.CompanyResponseDTO;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/companies")
 public class CompanyController {
@@ -25,7 +27,7 @@ public class CompanyController {
 	}
 
 	@PostMapping
-	public ResponseEntity<CompanyResponseDTO> createCompany(@RequestBody CompanyRequestDTO request, org.springframework.security.core.Authentication authentication){
+	public ResponseEntity<CompanyResponseDTO> createCompany(@Valid @RequestBody CompanyRequestDTO request, org.springframework.security.core.Authentication authentication){
 		String userEmail = authentication.getName();
 		CompanyResponseDTO company = companyService.createCompany(request, userEmail);
 		return new ResponseEntity<CompanyResponseDTO>(company, HttpStatus.CREATED);
@@ -44,7 +46,7 @@ public class CompanyController {
 		return ResponseEntity.ok(companyById);
 	}
 	@PutMapping("/{id}")
-	public ResponseEntity<CompanyResponseDTO> updateCompanyById(@PathVariable Long id, @RequestBody CompanyRequestDTO request , Authentication authentication){
+	public ResponseEntity<CompanyResponseDTO> updateCompanyById(@PathVariable Long id,@Valid @RequestBody CompanyRequestDTO request , Authentication authentication){
 		String userName = authentication.getName();
 		CompanyResponseDTO updateCompany = companyService.updateCompany(id, request, userName);
 		return ResponseEntity.ok(updateCompany);

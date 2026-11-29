@@ -1,10 +1,17 @@
 package com.carrierpilot.company.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 public class CompanyRequestDTO {
+	@NotBlank(message = "company Name Required: (Eg: Microsoft)")
+	@Size(max = 100, message = "Reuired 100 characters")
 	private String companyName;
 	private String website;
 	private String industry;
 	private String location;
+	@NotBlank(message = "Description Required")
+	@Size(max = 200, message = "Max fill 200 characters for Descriptin")
 	private String description;
 	public CompanyRequestDTO() {
 		// TODO Auto-generated constructor stub

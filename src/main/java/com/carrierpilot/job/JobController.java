@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.carrierpilot.job.dto.JobRequestDTO;
 import com.carrierpilot.job.dto.JobResponseDTO;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/companies/{companyId}/jobs")
 public class JobController {
@@ -26,7 +28,7 @@ public class JobController {
 	}
 //	POST: api/companies/1{comp_Id}/jobs.
 	@PostMapping
-	public ResponseEntity<JobResponseDTO> createJob(@PathVariable Long companyId,@RequestBody JobRequestDTO request, Authentication authentication){
+	public ResponseEntity<JobResponseDTO> createJob(@PathVariable Long companyId,@Valid  @RequestBody JobRequestDTO request, Authentication authentication){
 		request.setCompanyId(companyId);
 		String userEmail = authentication.getName();
 		JobResponseDTO jobCreated = jobService.createJob(request, userEmail);
@@ -47,7 +49,7 @@ public class JobController {
 	}
 //	PUT: api/companies/1{comp_Id}/jobs/1{Job_Id}
 	@PutMapping("/{jobId}")
-	public ResponseEntity<JobResponseDTO> updateJobById(@PathVariable Long jobId,@PathVariable Long companyId,@RequestBody JobRequestDTO request, Authentication authentication){
+	public ResponseEntity<JobResponseDTO> updateJobById(@PathVariable Long jobId,@PathVariable Long companyId,@Valid @RequestBody JobRequestDTO request, Authentication authentication){
 		String userEmail = authentication.getName();
 		JobResponseDTO updateJobByCompanyId = jobService.updateJobByCompanyId(jobId, companyId, request, userEmail);
 		return ResponseEntity.ok(updateJobByCompanyId);

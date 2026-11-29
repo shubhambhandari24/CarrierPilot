@@ -4,11 +4,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
+	
 import com.carrierpilot.user.User;
 
-@Repository
 public interface CompanyRepository extends JpaRepository<Company, Long> {
 
     // 1. Find all companies belonging to this specific user

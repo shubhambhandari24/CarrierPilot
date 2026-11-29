@@ -2,7 +2,6 @@ package com.carrierpilot.user;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,6 +12,8 @@ import com.carrierpilot.user.dto.LoginRequestDTO;
 import com.carrierpilot.user.dto.RegisterRequestDTO;
 import com.carrierpilot.user.dto.UserResponseDTO;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -21,7 +22,7 @@ public class UserController {
 		this.userService=userService;
 	}
 	@PostMapping("/register")
-	public ResponseEntity<UserResponseDTO> registerUser(@RequestBody RegisterRequestDTO request) {
+	public ResponseEntity<UserResponseDTO> registerUser(@Valid @RequestBody RegisterRequestDTO request) {
 		 UserResponseDTO savedUsers = userService.registerUser(request);
 		return new ResponseEntity<>(savedUsers, HttpStatus.CREATED);
 	}
@@ -30,9 +31,6 @@ public class UserController {
 		AuthResponseDTO loginUser = userService.loginUser(request);
 		return new ResponseEntity<AuthResponseDTO>(loginUser, HttpStatus.OK);
 	}
-	@GetMapping("/profile")
-	public org.springframework.http.ResponseEntity<String> getProfile() {
-	    return org.springframework.http.ResponseEntity.ok("🎉 JWT is working! You are authenticated!");
-	}
+
 
 }
