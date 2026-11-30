@@ -33,5 +33,4 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 public class SwaggerConfig {
     // Annotations handle all configuration automatically!
 //	swagger ui are used to test and shows whata er the restapia nd how many endpoints do i have in this projecrt.
-//	Swagger UI Implementation was acquired by AI
 }
